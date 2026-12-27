@@ -1,0 +1,45 @@
+spring:
+  application:
+    name: sharekari-backend
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  threads:
+    virtual:
+      enabled: true
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 105MB
+
+server:
+  port: ${PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+sharekari:
+  public-app-url: ${SHAREKARI_PUBLIC_APP_URL:http://localhost:5173}
+  cors-allowed-origins: ${SHAREKARI_CORS_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
+  default-ttl-hours: 24
+  max-ttl-hours: 168
+  max-file-size-bytes: 104857600     # 100 MB
+  max-room-size-bytes: 524288000     # 500 MB
+  max-files-per-room: 25
+  presign-expire-minutes: 10
+  cleanup-cron: "0 */15 * * * *"
+  rate-limit:
+    enabled: true
+    requests-per-minute: 120
+    room-creates-per-hour: 30
+  media:
+    enabled: ${SHAREKARI_MEDIA_ENABLED:false}

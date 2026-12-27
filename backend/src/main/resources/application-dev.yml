@@ -1,0 +1,29 @@
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/sharekari;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    show-sql: false
+
+sharekari:
+  cors-allowed-origins:
+    - "http://localhost:*"
+    - "http://127.0.0.1:*"
+    - "http://192.168.*:*"
+    - "http://10.*:*"
+    - "http://172.*:*"
+    - "https://*.trycloudflare.com"
+    - "https://*.ngrok-free.app"
+    - "https://*.ngrok-free.dev"
+    - "https://*.ngrok.io"
+    - "https://*.loca.lt"
+  storage:
+    type: local
+    local-dir: ${SHAREKARI_LOCAL_STORAGE_DIR:./data/uploads}
+    signing-secret: ${SHAREKARI_SIGNING_SECRET:dev-only-change-in-production-sharekari-secret}
